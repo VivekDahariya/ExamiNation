@@ -1,0 +1,19 @@
+/* The header and the palette shapes come from ExamTest.css. */
+.instructions { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px 32px; background: white; line-height: 1.6; }
+.instructions > * { max-width: 860px; margin-left: auto; margin-right: auto; }
+.instructions h2 { margin-top: 0; margin-bottom: 4px; font-size: 22px; }
+.instructions h3 { margin-top: 24px; margin-bottom: 6px; font-size: 17px; color: #1f4e79; }
+.instructions p { margin-top: 0; margin-bottom: 8px; }
+.instructions ol { margin-top: 0; margin-bottom: 0; padding-left: 24px; }
+.instructions li { margin-bottom: 5px; }
+.instructions table { width: 100%; margin-top: 12px; border-collapse: collapse; }
+.instructions th, .instructions td { padding: 6px 12px; border: 1px solid #cfd6dd; text-align: left; }
+.instructions th { background: #e9f1f8; }
+.instructions-status { padding: 0; list-style: none; }
+.instructions-status li { display: flex; align-items: center; gap: 14px; margin-bottom: 9px; }
+
+.instructions-begin { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 28px; padding: 12px 24px; border-top: 1px solid #cfd6dd; background: #f7f9fb; }
+.instructions-begin label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.instructions-begin input { width: 18px; height: 18px; margin: 0; }
+.instructions-begin button { padding: 11px 22px; border: 0; border-radius: 3px; background: #1d7a36; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+.instructions-begin button:disabled { opacity: 0.45; cursor: not-allowed; }

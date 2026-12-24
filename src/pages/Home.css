@@ -1,0 +1,23 @@
+.site > .home { display: flex; flex-direction: column; justify-content: center; }
+.site > .home > h1 { margin: 0 0 14px; font-size: clamp(32px, 3.4vw, 46px); font-weight: 800; font-stretch: 85%; letter-spacing: -0.015em; line-height: 1.06; }
+.home-laptop { display: none; }
+
+/* Each paper is one strip of an answer sheet. */
+.papers { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.paper-sheet { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(250px, 1fr); gap: 36px; align-items: center; padding: 10px 22px; border: 2px solid var(--rose); border-radius: 6px; background: #fff; }
+.paper-sheet:hover { border-color: var(--pen); background: #fff6f8; }
+.paper-about h2 { margin: 0 0 2px; font-size: 25px; font-weight: 800; line-height: 1.15; }
+.paper-about p { margin: 0; font-size: 16px; line-height: 1.4; }
+.paper-about .site-button { display: block; margin-top: 10px; font-size: 20px; }
+
+.home-upload { display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 22px; border: 2px dashed var(--rose); border-radius: 6px; background: #fff; }
+.home-upload p { margin: 0; font-size: 19px; line-height: 1.4; }
+
+.bubble-word { display: block; width: 100%; height: auto; }
+.bubble-word circle { fill: #fff; stroke: #eba5ba; }
+.bubble-word .filled { fill: var(--pen); stroke: var(--pen); }
+
+@media (max-width: 860px) {
+  .home-laptop { display: block; margin: 0 0 14px; }
+  .paper-sheet { grid-template-columns: 1fr; gap: 12px; padding: 12px 14px 14px; }
+}

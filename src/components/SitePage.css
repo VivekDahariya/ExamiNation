@@ -1,0 +1,69 @@
+@font-face {
+  font-family: "Anek Latin";
+  src: url("/fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+/* Answer sheets are printed in rose and filled with a dark pen. The test itself is blue. */
+html:has(.site) { background: #fffafb; }
+.site {
+  --pen: #16233f;
+  --soft: #46506a;
+  --blue: #17457a;
+  --rose: #c92a5b;
+  --wine: #8f1d42;
+  --rose-tint: #fdf1f4;
+  --line: #e59ab2;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  isolation: isolate;
+  background: #fffafb;
+  color: var(--pen);
+  font: 400 18px/1.55 "Anek Latin", Arial, sans-serif;
+}
+
+/* Behind the page: pink waves move slowly under a sheet that is open only at its bubbles, so the bubbles fill and empty.
+   They are faint in the middle, where the text is. */
+.site::before, .site::after { content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; }
+.site::before { left: -707px; background: repeating-linear-gradient(115deg, #fff1f5 0, #f7b9cb 320px, #fff1f5 640px); animation: site-waves 30s linear infinite; }
+.site::after { background: linear-gradient(90deg, transparent, #fffafbd9 calc(50% - 600px), #fffafbd9 calc(50% + 600px), transparent), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath fill='%23fffafb' fill-rule='evenodd' d='M0 0h30v30H0zM15 5a10 10 0 1 0 0 20a10 10 0 1 0 0-20z'/%3E%3Ccircle cx='15' cy='15' r='10' fill='none' stroke='%23f8ccd8'/%3E%3C/svg%3E") center top; }
+@keyframes site-waves { to { transform: translateX(706.2px); } }
+@media (prefers-reduced-motion: reduce) { .site::before { animation: none; } }
+
+.site-header, .site > main { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 24px; }
+.site > main { flex: 1; }
+
+.site a { color: var(--blue); }
+.site :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+
+.logo { display: inline-flex; gap: 10px; align-items: center; color: var(--pen); font-size: 24px; font-weight: 700; line-height: 30px; }
+.logo-open { stroke: var(--rose); }
+
+.site-header { display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; padding-block: 16px; }
+.site-home { display: flex; text-decoration: none; }
+
+.site-notes { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
+.site-note { position: absolute; z-index: 1; top: calc(100% + 8px); right: 0; width: min(560px, 100vw - 48px); margin: 0; padding: 16px 20px; border: 2px solid var(--pen); border-radius: 6px; background: #fff; font-size: 17px; line-height: 1.5; }
+
+.site-footer { width: 100%; max-width: 1240px; margin: 14px auto 0; padding: 0 24px 14px; }
+.site-footer p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.4; }
+
+.site > main > h1 { margin: 24px 0 8px; font-size: clamp(32px, 4vw, 44px); font-weight: 750; font-stretch: 88%; line-height: 1.12; text-wrap: balance; }
+
+/* Every button is raised, and goes down when it is pressed. */
+.site-button, .upload-page .upload-primary, .upload-page .upload-list button:not(.upload-link) { display: inline-block; padding: 10px 24px 9px; border: 1px solid var(--wine); border-bottom-width: 4px; border-radius: 6px; background: var(--rose); color: #fff; font: inherit; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; cursor: pointer; }
+.site a.site-button:not(.site-button-light) { color: #fff; }
+.site-button:hover, .upload-page .upload-primary:hover { background: #b8214f; }
+.site-button:active, .upload-page .upload-primary:active { border-bottom-width: 1px; transform: translateY(3px); margin-bottom: 3px; }
+.site .site-button-light, .upload-page .upload-list button:not(.upload-link) { border-color: var(--rose); background: #fff; color: var(--pen); }
+.site .site-button-light:hover, .site .site-button-light[aria-expanded="true"], .upload-page .upload-list button:not(.upload-link):hover { background: #ffeaf0; }
+
+@media (max-width: 720px) {
+  .site-notes { width: 100%; }
+  .site-notes .site-button { padding-inline: 14px; }
+  .site-note { right: auto; left: 0; }
+}
